@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | CarePoint Hospital</title>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="booking-container">
+        <h2>Patient Appointment Portal</h2>
+        <form id="bookingForm">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="name" placeholder="e.g. John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="e.g. john@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+1234567890" required>
+                </div>
+                <div class="input-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+                <div class="input-group">
+                    <label for="bloodGroup">Blood Group</label>
+                    <select id="bloodGroup" name="bloodGroup" required>
+                        <option value="">Select Blood Group</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="appDate">Appointment Date</label>
+                    <input type="date" name="appointmentDate" id="appDate" required>
+                </div>
+            </div>
+
+            <div class="triage-section full-width">
+                <label>Quick Triage: Click a specific body part to find a specialist</label>
+                <div class="body-map-container">
+                    <svg viewBox="0 0 300 500" class="body-map">
+                        <!-- HEAD GROUP -->
+                        <g id="head-group" class="body-part-group" data-region="head">
+                            <circle cx="150" cy="50" r="35" class="body-part" fill="#dfe6e9">
+                                <title>Head / Brain / Face</title>
+                            </circle>
+                            <!-- Eyes -->
+                            <ellipse cx="138" cy="45" rx="5" ry="3" class="body-part detail-part" data-region="eye"
+                                fill="#b0bec5">
+                                <title>Left Eye</title>
+                            </ellipse>
+                            <ellipse cx="162" cy="45" rx="5" ry="3" class="body-part detail-part" data-region="eye"
+                                fill="#b0bec5">
+                                <title>Right Eye</title>
+                            </ellipse>
+                            <!-- Nose -->
+                            <path d="M150,48 L146,58 L154,58 Z" class="body-part detail-part" data-region="nose"
+                                fill="#b0bec5">
+                                <title>Nose (ENT)</title>
+                            </path>
+                            <!-- Ears -->
+                            <ellipse cx="112" cy="50" rx="4" ry="8" class="body-part detail-part" data-region="ear"
+                                fill="#b0bec5">
+                                <title>Left Ear (ENT)</title>
+                            </ellipse>
+                            <ellipse cx="188" cy="50" rx="4" ry="8" class="body-part detail-part" data-region="ear"
+                                fill="#b0bec5">
+                                <title>Right Ear (ENT)</title>
+                            </ellipse>
+                        </g>
+
+                        <!-- NECK -->
+                        <rect x="135" y="85" width="30" height="20" class="body-part" data-region="neck" rx="5"></rect>
+
+                        <!-- CHEST AREA -->
+                        <g id="chest-group">
+                            <path d="M90,105 Q150,105 210,105 L210,180 Q150,180 90,180 Z" class="body-part"
+                                data-region="chest" fill="#dfe6e9">
+                                <title>Chest Area (Lungs/Heart)</title>
+                            </path>
+                            <!-- Lungs Hint (Left/Right) -->
+                            <path d="M100,115 Q120,115 130,140 Q110,170 100,170 Q90,150 100,115"
+                                class="body-part detail-part" data-region="lungs" opacity="0.3">
+                                <title>Right Lung</title>
+                            </path>
+                            <path d="M200,115 Q180,115 170,140 Q190,170 200,170 Q210,150 200,115"
+                                class="body-part detail-part" data-region="lungs" opacity="0.3">
+                                <title>Left Lung</title>
+                            </path>
+                            <!-- Heart Hint -->
+                            <path d="M160,130 Q170,120 180,130 Q160,160 160,160 Q140,160 140,130 Q150,120 160,130"
+                                class="body-part detail-part" data-region="heart" fill="#e74c3c" opacity="0.6">
+                                <title>Heart</title>
+                            </path>
+                        </g>
+
+                        <!-- STOMACH / LIVER / ABDOMEN -->
+                        <g id="abdomen-group">
+                            <!-- Upper Abdomen -->
+                            <rect x="90" y="185" width="120" height="60" class="body-part" data-region="abdomen"
+                                fill="#dfe6e9">
+                                <title>Abdomen</title>
+                            </rect>
+                            <!-- Stomach (Left side of person, Right side of screen) -->
+                            <circle cx="170" cy="205" r="15" class="body-part detail-part" data-region="stomach"
+                                fill="#fab1a0" opacity="0.7">
+                                <title>Stomach</title>
+                            </circle>
+                            <!-- Liver (Right side of person, Left side of screen) -->
+                            <path d="M100,195 Q130,190 135,215 Q100,225 100,195" class="body-part detail-part"
+                                data-region="liver" fill="#a29bfe" opacity="0.7">
+                                <title>Liver</title>
+                            </path>
+                        </g>
+
+                        <!-- LOWER ABDOMEN / PELVIS -->
+                        <path d="M90,250 Q150,250 210,250 L200,300 Q150,320 100,300 Z" class="body-part"
+                            data-region="pelvis" fill="#dfe6e9">
+                            <title>Lower Abdomen / Reproductive Organs</title>
+                        </path>
+
+                        <!-- ARMS -->
+                        <rect x="50" y="105" width="35" height="180" class="body-part" data-region="arms" rx="10">
+                        </rect>
+                        <rect x="215" y="105" width="35" height="180" class="body-part" data-region="arms" rx="10">
+                        </rect>
+
+                        <!-- LEGS -->
+                        <rect x="100" y="300" width="45" height="160" class="body-part" data-region="legs" rx="10">
+                        </rect>
+                        <rect x="155" y="300" width="45" height="160" class="body-part" data-region="legs" rx="10">
+                        </rect>
+
+                        <!-- KNEES -->
+                        <circle cx="122.5" cy="380" r="12" class="body-part detail-part" data-region="knees"
+                            fill="#b2bec3">
+                            <title>Right Knee</title>
+                        </circle>
+                        <circle cx="177.5" cy="380" r="12" class="body-part detail-part" data-region="knees"
+                            fill="#b2bec3">
+                            <title>Left Knee</title>
+                        </circle>
+
+                        <!-- FEET -->
+                        <path d="M95,465 Q125,465 135,490 L95,490 Z" class="body-part" data-region="feet"
+                            fill="#dfe6e9">
+                            <title>Right Foot</title>
+                        </path>
+                        <path d="M205,465 Q175,465 165,490 L205,490 Z" class="body-part" data-region="feet"
+                            fill="#dfe6e9">
+                            <title>Left Foot</title>
+                        </path>
+                    </svg>
+                </div>
+                <p class="triage-hint">Hover over body parts to see specific regions. Click to select.</p>
+            </div>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="deptSelect">Hospital Department</label>
+                    <select name="department" id="deptSelect" required>
+                        <option value="">Select Department</option>
+                        <option value="General Medicine">General Medicine</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Dermatology">Dermatology</option>
+                        <option value="Orthopedics">Orthopedics</option>
+                        <option value="Ophthalmology">Ophthalmology (Eye)</option>
+                        <option value="ENT">ENT (Ear, Nose, Throat)</option>
+                        <option value="Gastroenterology">Gastroenterology (Stomach)</option>
+                        <option value="Hepatology">Hepatology (Liver)</option>
+                        <option value="Pulmonology">Pulmonology (Lungs)</option>
+                        <option value="Gynecology">Gynecology</option>
+                        <option value="Podiatry">Podiatry (Foot)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="docSelect">Select Doctor</label>
+                    <select name="doctor" id="docSelect" required disabled>
+                        <option value="">Select Doctor</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="severity">Urgency Level</label>
+                    <select id="severity" name="severity" required>
+                        <option value="">Select Urgency</option>
+                        <option value="Low">Low (Routine Checkup)</option>
+                        <option value="Medium">Medium (Symptoms)</option>
+                        <option value="High">High (Emergency)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group full-width">
+                <label for="address">Residential Address</label>
+                <div class="geo-wrapper">
+                    <textarea id="address" name="address" placeholder="Full Home Address" required></textarea>
+                    <button type="button" id="geoBtn" class="geo-btn" title="Use Current Location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </button>
+                </div>
+                <p id="geoStatus" class="geo-status" style="display: none;">Locating...</p>
+            </div>
+
+            <div class="input-group full-width">
+                <label for="symptoms">Description of Symptoms</label>
+                <textarea id="symptoms" name="symptoms" placeholder="Describe your symptoms (e.g. chest pain, fever)..."
+                    required></textarea>
+                <p id="urgencyNotice" class="urgency-msg"
+                    style="display: none; color: #e74c3c; font-weight: bold; margin-top: 5px; font-size: 13px;">
+                    ⚠️ Critical symptoms detected. Priority auto-set to High.
+                </p>
+            </div>
+
+            <div id="feeDisplay" class="fee-box">Consultation Fee: ₹0</div>
+            <button type="submit" class="btn-submit">Confirm Booking</button>
+        </form>
+    </div>
+
+    <!-- BODY PART SELECTION MODAL -->
+    <div id="bodyPartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="modalTitle">Select Specific Area</h3>
+            <p>We need a bit more detail. Which area is affecting you?</p>
+            <div id="modalOptions" class="modal-options-grid">
+                <!-- Buttons will be injected here via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+
+</html>
